@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>12 Cartas para Terminar el Año — Entre Tú y Yo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #F8F3ED;
+      --bg-secondary: #EFE6DB;
+      --card-bg: #FFFDF9;
+      --text-main: #2C2224;
+      --text-muted: #78666A;
+      --accent: #9E3B4A;
+      --accent-soft: #F3E2E5;
+      --gold: #C2965B;
+      --envelope-body: #F5EBE0;
+      --envelope-flap: #EAD8C5;
+      --envelope-border: #DEC7B0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(194, 150, 91, 0.12), transparent 34%),
+        radial-gradient(circle at 88% 85%, rgba(158, 59, 74, 0.08), transparent 36%);
+      min-height: 100vh;
+    }
+
+    .font-serif-editorial { font-family: 'Cormorant Garamond', serif; }
+    .font-handwriting { font-family: 'Caveat', cursive; }
+
+    /* Sobre grande de bienvenida */
+    .hero-envelope {
+      position: relative;
+      width: min(380px, 90vw);
+      aspect-ratio: 4 / 3;
+      background: linear-gradient(155deg, #F7EDE2, #EFE0CE);
+      border: 1.5px solid var(--envelope-border);
+      border-radius: 18px;
+      cursor: pointer;
+      box-shadow: 0 22px 45px -16px rgba(44, 34, 36, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 1.4rem;
+      overflow: visible;
+    }
+
+    .hero-envelope:hover {
+      transform: translateY(-6px) scale(1.015);
+      box-shadow: 0 28px 55px -16px rgba(158, 59, 74, 0.28);
+    }
+
+    .hero-envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 58%;
+      background: linear-gradient(180deg, #EEDCC8, #E2CBB2);
+      clip-path: polygon(0 0, 100% 0, 50% 96%);
+      transform-origin: top center;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 3;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      border-top-left-radius: 18px;
+      border-top-right-radius: 18px;
+    }
+
+    .hero-envelope.opening .hero-envelope-flap {
+      transform: rotateX(165deg);
+    }
+
+    .hero-envelope-pocket {
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      background: linear-gradient(180deg, transparent 40%, rgba(158, 59, 74, 0.04) 100%);
+      clip-path: polygon(0 36%, 50% 72%, 100% 36%, 100% 100%, 0 100%);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .hero-wax-seal {
+      position: relative;
+      z-index: 5;
+      margin: auto;
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #C25262, var(--accent));
+      color: #FFFDF9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 1.5rem;
+      box-shadow: 0 8px 20px rgba(158, 59, 74, 0.38), inset 0 1px 2px rgba(255, 255, 255, 0.4);
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+
+    .hero-envelope:hover .hero-wax-seal {
+      transform: scale(1.08);
+    }
+
+    .hero-envelope.opening .hero-wax-seal {
+      transform: scale(1.25);
+      opacity: 0;
+    }
+
+    @keyframes revealLetterCard {
+      0% { opacity: 0; transform: translateY(28px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .intro-letter-enter {
+      animation: revealLetterCard 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Sobres pequeños */
+    .envelope-card {
+      position: relative;
+      background: var(--envelope-body);
+      border: 1px solid var(--envelope-border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      cursor: pointer;
+      aspect-ratio: 4 / 3;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1rem;
+      box-shadow: 0 8px 22px -10px rgba(44, 34, 36, 0.16);
+    }
+
+    .envelope-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 34px -12px rgba(44, 34, 36, 0.24);
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 56%;
+      background: var(--envelope-flap);
+      clip-path: polygon(0 0, 100% 0, 50% 95%);
+      transform-origin: top center;
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 2;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .envelope-card:hover .envelope-flap { transform: rotateX(24deg); }
+
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 42%, rgba(0, 0, 0, 0.03) 100%);
+      clip-path: polygon(0 38%, 50% 72%, 100% 38%, 100% 100%, 0 100%);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 45%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #B84C5C, var(--accent));
+      color: #FFFDF9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      box-shadow: 0 4px 10px rgba(158, 59, 74, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.35);
+      z-index: 4;
+      transition: transform 0.3s ease;
+    }
+
+    .wax-seal-gold {
+      background: radial-gradient(circle at 30% 30%, #DFB77B, #A87B3E);
+      box-shadow: 0 4px 12px rgba(168, 123, 62, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.45);
+    }
+
+    .envelope-card:hover .wax-seal { transform: translate(-50%, -50%) scale(1.08); }
+
+    /* Papel de carta */
+    .letter-paper {
+      background-color: var(--card-bg);
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 31px,
+        rgba(194, 150, 91, 0.14) 32px
+      );
+      line-height: 32px;
+      box-shadow: 0 25px 60px -15px rgba(25, 15, 20, 0.35);
+    }
+
+    /* Polaroid */
+    .polaroid-frame {
+      background: #FFFFFF;
+      padding: 10px;
+      border-radius: 4px;
+      box-shadow: 0 10px 25px -6px rgba(44, 34, 36, 0.18), 0 0 0 1px rgba(0, 0, 0, 0.04);
+      transform: rotate(-1.5deg);
+      transition: transform 0.3s ease;
+    }
+
+    .polaroid-frame:hover { transform: rotate(0deg) scale(1.015); }
+
+    /* Vinilo giratorio */
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .vinyl-spinning { animation: spinVinyl 6s linear infinite; }
+
+    /* Partículas / brillitos */
+    @keyframes floatSparkle {
+      0% { transform: translateY(0) scale(0.5) rotate(0deg); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateY(-160px) scale(1.35) rotate(35deg); opacity: 0; }
+    }
+
+    .sparkle-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 120;
+      animation: floatSparkle 1.9s ease-out forwards;
+    }
+
+    /* Pantalla final de Año Nuevo con fuegos artificiales en forma de corazón */
+    @keyframes pulseLove {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .love-pulse {
+      animation: pulseLove 2.2s ease-in-out infinite;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: rgba(158, 59, 74, 0.25); border-radius: 999px; }
+  </style>
+</head>
+<body>
+  <!-- PANTALLA INICIAL CON SOBRE GRANDE -->
+  <section id="welcome-screen" class="min-h-screen flex flex-col items-center justify-center px-4 py-10">
+    <!-- Fase 1: Sobre grande cerrado -->
+    <div id="hero-envelope-stage" class="flex flex-col items-center text-center max-w-md">
+      <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold tracking-wider uppercase mb-4" style="background-color: var(--accent-soft); color: var(--accent);">
+        Antes de empezar · Un sobre para ti
+      </span>
+      <h1 class="font-serif-editorial text-3xl sm:text-4xl font-bold text-[#2C2224] mb-2">
+        Abre este sobre primero
+      </h1>
+      <p class="text-sm text-[#78666A] mb-8">
+        Haz clic en el sobre para desplegar lo que a veces me cuesta decir en voz alta.
+      </p>
+
+      <button id="btn-open-hero-envelope" type="button" class="hero-envelope group" aria-label="Abrir sobre principal">
+        <div class="hero-envelope-flap"></div>
+        <div class="hero-envelope-pocket"></div>
+        <div class="hero-wax-seal">✦</div>
+        <div class="relative z-10 text-center pt-4">
+          <p class="font-handwriting text-2xl text-[#2C2224]">Toca aquí para abrir</p>
+        </div>
+      </button>
+    </div>
+
+    <!-- Fase 2: Carta larga desplegada -->
+    <div id="intro-letter-stage" class="hidden w-full max-w-2xl intro-letter-enter">
+      <div class="rounded-2xl letter-paper p-6 sm:p-10 border border-[#DEC7B0]">
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <span class="px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase" style="background-color: var(--accent-soft); color: var(--accent);">
+            Lo que quiero que sientas
+          </span>
+          <span class="text-xs text-[#78666A]">Con todo lo que siento por ti</span>
+        </div>
+
+        <h2 class="font-serif-editorial text-2xl sm:text-4xl font-bold text-[#2C2224] mb-6 leading-snug">
+          Gracias por tanto, mi amor
+        </h2>
+
+        <div class="font-serif-editorial text-lg sm:text-xl text-[#2C2224] whitespace-pre-line mb-8">Quiero agradecerte de verdad por todo lo que haces por mí, por cada detalle, por tu paciencia, por estar presente y por hacer que cada día a tu lado se sienta tan especial.
+
+A veces hay momentos en los que no sé qué decir o me quedo callada, y no es por falta de ganas ni de sentir, sino porque tú eres todo lo que necesito y me haces muy feliz. Hay veces en que lo que siento es tan grande que las palabras se me quedan cortas.
+
+No soy muy buena expresándome con palabras, pero quiero que sepas —y sobre todo que sientas— que te amo. Quiero que cada abrazo, cada momento juntos y cada una de estas cartas te den a sentir lo mucho que me importas y lo feliz que me haces.</div>
+
+        <div class="text-right pt-2 mb-8">
+          <p class="text-xs uppercase tracking-widest text-[#78666A] mb-1">Con todo lo que somos,</p>
+          <p class="font-handwriting text-3xl font-bold" style="color: var(--accent);">tu mochipan</p>
+        </div>
+
+        <div class="pt-5 border-t border-black/10 flex flex-wrap items-center justify-end gap-3">
+          <button id="btn-enter-letters" type="button" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-white transition shadow-sm hover:opacity-95" style="background-color: var(--accent);">
+            Ver las 12 cartas →
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APP PRINCIPAL DE LAS 12 CARTAS -->
+  <div id="app" class="hidden min-h-screen flex-col">
+    <!-- Barra superior -->
+    <header class="sticky top-0 z-30 backdrop-blur-md bg-[#F8F3ED]/85 border-b border-black/5">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 rounded-full flex items-center justify-center text-white text-xs shrink-0" style="background-color: var(--accent);">
+            ✦
+          </div>
+          <div class="truncate">
+            <span class="font-serif-editorial text-lg sm:text-xl font-bold tracking-tight block leading-none">
+              12 Cartas para Terminar el Año
+            </span>
+            <span class="text-[11px] text-[#78666A] hidden sm:inline">Dos meses juntos · Un año nuevo por delante</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="btn-reopen-welcome" type="button" class="px-3 py-1.5 rounded-full text-xs font-medium bg-white/80 hover:bg-white border border-black/10 transition flex items-center gap-1.5 shadow-sm">
+            <span>💌</span>
+            <span class="hidden sm:inline">Sobre Inicial</span>
+          </button>
+          <button id="btn-album" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/80 hover:bg-white border border-black/10 transition flex items-center gap-1.5 shadow-sm">
+            <span>📸</span>
+            <span>Nuestro Álbum</span>
+          </button>
+          <button id="btn-open-finale" type="button" class="px-3 py-1.5 rounded-full text-xs font-semibold text-white transition flex items-center gap-1 shadow-sm" style="background-color: var(--accent);">
+            <span>🎆</span>
+            <span class="hidden md:inline">Año Nuevo</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Reproductor de música tipo vinilo -->
+    <section class="max-w-4xl mx-auto w-full px-4 sm:px-6 pt-5">
+      <div class="bg-white/80 backdrop-blur-sm border border-[#DEC7B0]/70 rounded-2xl p-3 sm:px-5 flex items-center justify-between gap-3 shadow-sm">
+        <div class="flex items-center gap-3 min-w-0 flex-1">
+          <div id="vinyl-disc" class="w-11 h-11 rounded-full bg-neutral-900 flex items-center justify-center relative shrink-0 shadow-md border-2 border-neutral-700">
+            <div class="w-4 h-4 rounded-full border border-white/40 flex items-center justify-center" style="background-color: var(--accent);">
+              <div class="w-1.5 h-1.5 rounded-full bg-white"></div>
+            </div>
+          </div>
+          <div class="min-w-0 flex-1">
+            <p class="text-[10px] uppercase tracking-widest font-semibold text-[#9E3B4A]">Nuestra canción de fondo</p>
+            <p id="song-title-display" class="text-xs sm:text-sm font-semibold truncate text-[#2C2224]">
+              Muse - Verona
+            </p>
+          </div>
+        </div>
+
+        <button id="btn-play-pause" type="button" class="px-4 py-2 rounded-full text-xs font-semibold text-white flex items-center gap-1.5 transition shadow-sm shrink-0" style="background-color: var(--accent);">
+          <span id="play-icon">▶</span>
+          <span id="play-label">Reproducir</span>
+        </button>
+      </div>
+      <audio id="bg-audio" loop preload="auto"></audio>
+    </section>
+
+    <!-- Portada editorial -->
+    <main class="flex-1 max-w-6xl mx-auto w-full px-4 sm:px-6 py-8">
+      <div class="text-center max-w-2xl mx-auto mb-9">
+        <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold tracking-wider uppercase mb-3" style="background-color: var(--accent-soft); color: var(--accent);">
+          Para <span id="hero-recipient">ti</span> · Dos meses juntos
+        </span>
+        <h1 class="font-serif-editorial text-3xl sm:text-5xl font-bold leading-tight mb-3 text-[#2C2224]">
+          12 cartas para despedir este año juntos
+        </h1>
+        <p id="hero-subtitle" class="text-sm sm:text-base text-[#78666A] leading-relaxed">
+          Apenas llevamos dos meses escribiendo esta historia, y cada momento contigo se ha vuelto mi parte favorita del año. Abre cada sobre a tu ritmo.
+        </p>
+
+        <!-- Barra de progreso -->
+        <div class="mt-5 inline-flex items-center gap-3 bg-white/75 px-4 py-2 rounded-full border border-black/5 shadow-sm">
+          <span class="text-xs font-medium text-[#78666A]">Cartas abiertas:</span>
+          <div class="w-28 h-2 rounded-full bg-black/10 overflow-hidden">
+            <div id="progress-bar" class="h-full rounded-full transition-all duration-500" style="width: 0%; background-color: var(--accent);"></div>
+          </div>
+          <span id="progress-text" class="text-xs font-bold" style="color: var(--accent);">0 / 12</span>
+        </div>
+      </div>
+
+      <!-- Cuadrícula de los 12 sobres -->
+      <div id="envelopes-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6"></div>
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="text-center py-6 text-xs text-[#78666A] border-t border-black/5">
+      Hecho con todo mi cariño por <span id="footer-sender" class="font-semibold text-[#2C2224]">tu mochipan</span> · Fin de Año 2026
+    </footer>
+  </div>
+
+  <!-- MODAL DE LECTURA DE CARTA -->
+  <div id="letter-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/55 backdrop-blur-sm">
+    <div class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl letter-paper p-6 sm:p-10 border border-[#DEC7B0]">
+      <div class="flex items-center justify-between mb-4">
+        <span id="modal-badge" class="px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase" style="background-color: var(--accent-soft); color: var(--accent);">
+          Carta #1 de 12
+        </span>
+        <button id="btn-close-modal" type="button" class="w-9 h-9 rounded-full bg-black/5 hover:bg-black/10 flex items-center justify-center text-lg transition" aria-label="Cerrar">
+          ✕
+        </button>
+      </div>
+
+      <h2 id="modal-title" class="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#2C2224] mb-1 leading-snug">
+        Título de la carta
+      </h2>
+      <p id="modal-subtitle" class="text-xs uppercase tracking-widest text-[#9E3B4A] font-semibold mb-6">
+        Subtítulo
+      </p>
+
+      <div id="modal-media-container" class="mb-7 flex justify-center"></div>
+
+      <div id="modal-body" class="font-serif-editorial text-lg sm:text-xl text-[#2C2224] whitespace-pre-line mb-8"></div>
+
+      <div class="text-right pt-2">
+        <p class="text-xs uppercase tracking-widest text-[#78666A] mb-1">Con todo lo que somos,</p>
+        <p id="modal-signature" class="font-handwriting text-3xl font-bold" style="color: var(--accent);">tu mochipan</p>
+      </div>
+
+      <div class="mt-8 pt-5 border-t border-black/10 flex items-center justify-between gap-2">
+        <button id="btn-prev-letter" type="button" class="px-4 py-2 rounded-full text-xs font-semibold bg-black/5 hover:bg-black/10 transition">
+          ← Anterior
+        </button>
+        <button id="btn-next-letter" type="button" class="px-4 py-2 rounded-full text-xs font-semibold text-white transition" style="background-color: var(--accent);">
+          Siguiente carta →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DEL ÁLBUM -->
+  <div id="album-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/55 backdrop-blur-sm">
+    <div class="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl bg-[#FFFDF9] p-6 sm:p-8 border border-[#DEC7B0] shadow-2xl">
+      <div class="flex items-center justify-between gap-3 mb-6">
+        <div>
+          <h2 class="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#2C2224]">Nuestro Álbum</h2>
+          <p class="text-xs sm:text-sm text-[#78666A]">Todas las fotos de estos dos meses. La carta #12 espera nuestra primera foto del próximo año.</p>
+        </div>
+        <button id="btn-close-album" type="button" class="w-9 h-9 rounded-full bg-black/5 hover:bg-black/10 flex items-center justify-center text-lg">✕</button>
+      </div>
+
+      <div id="album-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4"></div>
+    </div>
+  </div>
+
+  <!-- ANIMACIÓN FINAL DE FELIZ AÑO NUEVO CON FUEGOS ARTIFICIALES EN FORMA DE CORAZÓN -->
+  <div id="new-year-finale" class="fixed inset-0 z-[90] hidden items-center justify-center overflow-hidden bg-[#160D12]/95 backdrop-blur-md">
+    <canvas id="heart-fireworks-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+
+    <div class="relative z-10 text-center px-6 max-w-xl mx-auto">
+      <span class="inline-block px-4 py-1 rounded-full text-xs font-semibold uppercase tracking-widest mb-4 bg-white/10 text-[#F4D09E] border border-[#C2965B]/40">
+        2027 · Un nuevo comienzo juntos
+      </span>
+      <h2 class="font-serif-editorial text-4xl sm:text-6xl font-bold text-[#FFFDF9] mb-4 drop-shadow">
+        Feliz Año Nuevo
+      </h2>
+      <p class="text-sm sm:text-base text-[#EAD8C5] max-w-md mx-auto mb-7 leading-relaxed">
+        Por este cierre de año y por todos los momentos que vienen a tu lado.
+      </p>
+      <p class="font-handwriting text-5xl sm:text-7xl font-bold text-[#FF8FA3] love-pulse mb-9 drop-shadow">
+        Te amo Yael
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <button id="btn-replay-fireworks" type="button" class="px-4 py-2 rounded-full text-xs font-semibold bg-white/15 hover:bg-white/25 text-white border border-white/20 transition">
+          ✦ Lanzar corazones otra vez
+        </button>
+        <button id="btn-close-finale" type="button" class="px-5 py-2 rounded-full text-xs font-semibold text-[#2C2224] bg-[#F4D09E] hover:bg-[#E8C088] transition">
+          Volver a las cartas
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PHOTO_PATHS = [
+      "fotos/WhatsApp Image 2026-11-30 at 3.45.29 PM (1).jpeg",
+      "fotos/WhatsApp Image 2026-11-30 at 3.45.29 PM (2).jpeg",
+      "fotos/WhatsApp Image 2026-11-30 at 3.45.29 PM (3).jpeg",
+      "fotos/WhatsApp Image 2026-11-30 at 3.45.29 PM (4).jpeg",
+      "fotos/WhatsApp Image 2026-11-30 at 3.45.29 PM (5).jpeg",
+      "fotos/WhatsApp Image 2026-11-30 at 3.45.29 PM.jpeg",
+      "fotos/WhatsApp Image 2026-11-30 at 3.45.42 PM.jpeg",
+      "fotos/WhatsApp Image 2026-12-15 at 4.56.56 PM (1).jpeg",
+      "fotos/WhatsApp Image 2026-12-15 at 4.56.56 PM.jpeg",
+      "fotos/WhatsApp Image 2026-12-15 at 4.58.02 PM (1).jpeg",
+      "fotos/WhatsApp Image 2026-12-15 at 4.58.02 PM.jpeg",
+      "fotos/WhatsApp Image 2026-12-15 at 5.37.51 PM (1).jpeg",
+      "fotos/WhatsApp Image 2026-12-15 at 5.37.51 PM.jpeg",
+      "fotos/WhatsApp Image 2026-12-15 at 5.37.52 PM.jpeg"
+    ];
+
+    const DEFAULT_AUDIO_PATH = "audio/Muse - Verona (sub español) [aNtL3-MsHA4].mp3";
+
+    const NICKNAMES = [
+      "tu mochipan",
+      "tu pozolito",
+      "tu capybaya",
+      "tu niña"
+    ];
+
+    const state = {
+      recipient: "ti",
+      sender: "tu mochipan",
+      songTitle: "Muse - Verona",
+      songDataUrl: DEFAULT_AUDIO_PATH,
+      openedIds: [],
+      letters: [
+        {
+          id: 1,
+          title: "Por el día en que empezó lo nuestro",
+          subtitle: "Hace dos meses · El inicio",
+          photo: PHOTO_PATHS[0],
+          body: "Si hace unos meses me hubieran dicho que iba a terminar el año así, viviendo algo tan bonito contigo, no lo habría creído.\n\nHace apenas dos meses empezó esta historia y desde entonces todo cambió. Gracias por llegar justo cuando menos lo esperaba y convertir estos dos meses en lo más especial que me ha pasado este año."
+        },
+        {
+          id: 2,
+          title: "Nuestras miradas y risas cómplices",
+          subtitle: "Entre tú y yo",
+          photo: PHOTO_PATHS[1],
+          body: "Me encanta lo natural que se siente estar contigo, compartir risas y tener esa complicidad tan nuestra que hace que cada coincidencia se sienta distinta.\n\nA veces basta una mirada rápida para entenderlo todo sin decir ni una palabra."
+        },
+        {
+          id: 3,
+          title: "Los mensajes a todas horas",
+          subtitle: "Nuestras pláticas interminables",
+          photo: PHOTO_PATHS[2],
+          body: "No importa qué tan pesado o largo haya sido el día; basta ver tu nombre en la pantalla para que me cambie el humor al instante.\n\nEstos dos meses han estado llenos de audios, mensajes de madrugada y esa sensación de que contigo puedo ser yo misma sin filtros ni miedo."
+        },
+        {
+          id: 4,
+          title: "Lo que más me gusta de ti",
+          subtitle: "Detalles que me encantan",
+          photo: PHOTO_PATHS[3],
+          body: "En este tiempo he ido coleccionando pequeños detalles tuyos: tu risa, la forma en que me escuchas, cómo te preocupas por mí y esa paz que me das cuando estamos juntos.\n\nA veces me quedo pensando en lo afortunada que soy de conocer esta versión tuya y de poder compartirla contigo."
+        },
+        {
+          id: 5,
+          title: "Cada momento juntos",
+          subtitle: "Dos meses que pasan volando",
+          photo: PHOTO_PATHS[4],
+          body: "Aunque a veces tengamos que acomodar horarios o cuidar ciertos detalles, cada rato que pasamos juntos vale muchísimo.\n\nYa sea un rato largo o un momento rápido, siempre me quedo con el corazón contento y con ganas de verte de nuevo."
+        },
+        {
+          id: 6,
+          title: "Gracias por cuidarme tanto",
+          subtitle: "En apenas dos meses",
+          photo: PHOTO_PATHS[5],
+          body: "Llevamos poco tiempo, pero la forma en que me cuidas, respetas nuestros tiempos y me haces sentir segura dice muchísimo de la gran persona que eres.\n\nContigo no siento prisa ni presión, solo ganas de seguir construyendo esto pasito a pasito."
+        },
+        {
+          id: 7,
+          title: "Mi recuerdo favorito de este fin de año",
+          subtitle: "Guardado con cariño",
+          photo: PHOTO_PATHS[6],
+          body: "De todos los meses que tuvo este año, los últimos dos se llevaron el primer lugar sin competencia.\n\nEsta foto es prueba de que estamos creando recuerdos que valen oro puro."
+        },
+        {
+          id: 8,
+          title: "Lo que siento cada vez que me abrazas",
+          subtitle: "Paz y alegría",
+          photo: PHOTO_PATHS[7],
+          body: "Cuando me abrazas se me olvida el mundo entero, las prisas y cualquier preocupación.\n\nEs curioso cómo alguien que llegó hace apenas dos meses puede sentirse como hogar desde el primer instante."
+        },
+        {
+          id: 9,
+          title: "Por cómo llevamos lo nuestro",
+          subtitle: "Cuidando cada paso",
+          photo: PHOTO_PATHS[8],
+          body: "Gracias por hacer que todo se sienta tan ligero, bonito y cuidado, dándole a cada etapa el tiempo que necesita.\n\nEstos dos meses han tenido una calma y una alegría que me encanta compartir contigo."
+        },
+        {
+          id: 10,
+          title: "Lo que aprendí contigo estos dos meses",
+          subtitle: "Antes de que acabe el año",
+          photo: PHOTO_PATHS[9],
+          body: "Contigo aprendí que las historias más bonitas se construyen con cariño, paciencia y ganas reales de estar.\n\nAprendí que cuando dos personas quieren estar juntas, siempre encuentran la manera de hacer que cada momento cuente."
+        },
+        {
+          id: 11,
+          title: "Por todas las fotos que aún nos faltan",
+          subtitle: "Nuestra foto #11",
+          photo: PHOTO_PATHS[10],
+          body: "Hoy tenemos estos recuerdos guardados como un tesoro en nuestra galería.\n\nEsta es la última carta con foto de este año… pero sé que es apenas el comienzo de un álbum gigante que vamos a llenar con muchísimos momentos más."
+        },
+        {
+          id: 12,
+          title: "Feliz Año Nuevo, mi amor",
+          subtitle: "Carta #12 · Para recibir el próximo año",
+          photo: null,
+          isFutureCard: true,
+          body: "Termina el año y mi mayor agradecimiento eres tú y estos dos meses maravillosos a tu lado.\n\nEste sobre no tiene foto todavía porque este espacio está reservado para nuestra primera foto del año nuevo. Ojalá el próximo año nos regale más tiempo, más risas, más abrazos sin prisas y muchísimos días bonitos juntos.\n\nGracias por este cierre de año y por ser mi deseo favorito para el que empieza. Te quiero muchísimo."
+        }
+      ]
+    };
+
+    let currentLetterIndex = 0;
+
+    const welcomeScreen = document.getElementById('welcome-screen');
+    const heroEnvelopeStage = document.getElementById('hero-envelope-stage');
+    const btnOpenHeroEnvelope = document.getElementById('btn-open-hero-envelope');
+    const introLetterStage = document.getElementById('intro-letter-stage');
+    const btnEnterLetters = document.getElementById('btn-enter-letters');
+    const btnReopenWelcome = document.getElementById('btn-reopen-welcome');
+    const mainApp = document.getElementById('app');
+
+    const envelopesGrid = document.getElementById('envelopes-grid');
+    const letterModal = document.getElementById('letter-modal');
+    const albumModal = document.getElementById('album-modal');
+    const bgAudio = document.getElementById('bg-audio');
+    const vinylDisc = document.getElementById('vinyl-disc');
+    const btnPlayPause = document.getElementById('btn-play-pause');
+    const playIcon = document.getElementById('play-icon');
+    const playLabel = document.getElementById('play-label');
+
+    const finaleOverlay = document.getElementById('new-year-finale');
+    const fireworksCanvas = document.getElementById('heart-fireworks-canvas');
+    const ctx = fireworksCanvas.getContext('2d');
+    let fireworksParticles = [];
+    let fireworksAnimId = null;
+    let fireworksIntervalId = null;
+
+    function getNicknameForLetter(index) {
+      return NICKNAMES[index % NICKNAMES.length];
+    }
+
+    function launchSparkles(count = 24) {
+      const symbols = ['✨', '✦', '💛', '✧', '🥂'];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'sparkle-particle text-xl sm:text-2xl';
+        el.textContent = symbols[i % symbols.length];
+        el.style.left = `${10 + Math.random() * 80}%`;
+        el.style.top = `${45 + Math.random() * 35}%`;
+        el.style.animationDelay = `${Math.random() * 0.45}s`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 2300);
+      }
+    }
+
+    function resizeFireworksCanvas() {
+      fireworksCanvas.width = window.innerWidth;
+      fireworksCanvas.height = window.innerHeight;
+    }
+
+    function spawnHeartFirework(cx, cy, scale = 1) {
+      const palette = ['#FF6B8B', '#FFD166', '#FF9EBB', '#F4A261', '#FFF0F3'];
+      const color = palette[Math.floor(Math.random() * palette.length)];
+      const totalPoints = 44;
+
+      for (let i = 0; i < totalPoints; i++) {
+        const t = (Math.PI * 2 * i) / totalPoints;
+        // Ecuación paramétrica de corazón
+        const hx = 16 * Math.pow(Math.sin(t), 3);
+        const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+
+        fireworksParticles.push({
+          x: cx,
+          y: cy,
+          vx: hx * 0.14 * scale,
+          vy: hy * 0.14 * scale,
+          alpha: 1,
+          decay: 0.012 + Math.random() * 0.008,
+          size: 2.5 + Math.random() * 2,
+          color
+        });
+      }
+    }
+
+    function triggerHeartBurst() {
+      const w = fireworksCanvas.width;
+      const h = fireworksCanvas.height;
+      spawnHeartFirework(w * 0.5, h * 0.34, Math.min(w, h) < 500 ? 0.85 : 1.15);
+      setTimeout(() => {
+        spawnHeartFirework(w * 0.24, h * 0.28, 0.75);
+        spawnHeartFirework(w * 0.76, h * 0.28, 0.75);
+      }, 280);
+    }
+
+    function renderFireworksFrame() {
+      ctx.fillStyle = 'rgba(22, 13, 18, 0.18)';
+      ctx.fillRect(0, 0, fireworksCanvas.width, fireworksCanvas.height);
+
+      for (let i = fireworksParticles.length - 1; i >= 0; i--) {
+        const p = fireworksParticles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vx *= 0.985;
+        p.vy = p.vy * 0.985 + 0.025;
+        p.alpha -= p.decay;
+
+        if (p.alpha <= 0) {
+          fireworksParticles.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.fillStyle = p.color;
+        ctx.shadowColor = p.color;
+        ctx.shadowBlur = 10;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      fireworksAnimId = requestAnimationFrame(renderFireworksFrame);
+    }
+
+    function openNewYearFinale() {
+      letterModal.classList.add('hidden');
+      letterModal.classList.remove('flex');
+      finaleOverlay.classList.remove('hidden');
+      finaleOverlay.classList.add('flex');
+
+      resizeFireworksCanvas();
+      fireworksParticles = [];
+      ctx.clearRect(0, 0, fireworksCanvas.width, fireworksCanvas.height);
+
+      if (fireworksAnimId) cancelAnimationFrame(fireworksAnimId);
+      if (fireworksIntervalId) clearInterval(fireworksIntervalId);
+
+      triggerHeartBurst();
+      fireworksIntervalId = setInterval(triggerHeartBurst, 1700);
+      renderFireworksFrame();
+    }
+
+    function closeNewYearFinale() {
+      finaleOverlay.classList.add('hidden');
+      finaleOverlay.classList.remove('flex');
+      if (fireworksAnimId) {
+        cancelAnimationFrame(fireworksAnimId);
+        fireworksAnimId = null;
+      }
+      if (fireworksIntervalId) {
+        clearInterval(fireworksIntervalId);
+        fireworksIntervalId = null;
+      }
+    }
+
+    window.addEventListener('resize', () => {
+      if (!finaleOverlay.classList.contains('hidden')) {
+        resizeFireworksCanvas();
+      }
+    });
+
+    btnOpenHeroEnvelope.addEventListener('click', () => {
+      if (btnOpenHeroEnvelope.classList.contains('opening')) return;
+      btnOpenHeroEnvelope.classList.add('opening');
+      launchSparkles(28);
+
+      setTimeout(() => {
+        heroEnvelopeStage.classList.add('hidden');
+        introLetterStage.classList.remove('hidden');
+        introLetterStage.classList.remove('intro-letter-enter');
+        void introLetterStage.offsetWidth;
+        introLetterStage.classList.add('intro-letter-enter');
+      }, 520);
+    });
+
+    btnEnterLetters.addEventListener('click', () => {
+      welcomeScreen.classList.add('hidden');
+      mainApp.classList.remove('hidden');
+      mainApp.classList.add('flex');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    btnReopenWelcome.addEventListener('click', () => {
+      mainApp.classList.add('hidden');
+      mainApp.classList.remove('flex');
+      welcomeScreen.classList.remove('hidden');
+      heroEnvelopeStage.classList.add('hidden');
+      introLetterStage.classList.remove('hidden');
+      introLetterStage.classList.remove('intro-letter-enter');
+      void introLetterStage.offsetWidth;
+      introLetterStage.classList.add('intro-letter-enter');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('btn-open-finale').addEventListener('click', openNewYearFinale);
+    document.getElementById('btn-replay-fireworks').addEventListener('click', triggerHeartBurst);
+    document.getElementById('btn-close-finale').addEventListener('click', closeNewYearFinale);
+
+    function renderApp() {
+      document.getElementById('hero-recipient').textContent = state.recipient || 'ti';
+      document.getElementById('footer-sender').textContent = state.sender || 'tu mochipan';
+
+      const openedCount = state.openedIds.length;
+      document.getElementById('progress-text').textContent = `${openedCount} / 12`;
+      document.getElementById('progress-bar').style.width = `${(openedCount / 12) * 100}%`;
+
+      document.getElementById('song-title-display').textContent = state.songTitle || 'Muse - Verona';
+      if (state.songDataUrl && !bgAudio.src) {
+        bgAudio.src = encodeURI(state.songDataUrl);
+      }
+
+      envelopesGrid.innerHTML = '';
+      state.letters.forEach((letter, index) => {
+        const isOpened = state.openedIds.includes(letter.id);
+        const isLast = letter.id === 12;
+
+        const card = document.createElement('div');
+        card.className = 'envelope-card';
+        if (isLast) {
+          card.style.borderColor = '#C2965B';
+          card.style.background = 'linear-gradient(145deg, #F8EFE2, #EFE0CA)';
+        }
+
+        card.innerHTML = `
+          <div class="envelope-flap"></div>
+          <div class="envelope-pocket"></div>
+          <div class="wax-seal ${isLast ? 'wax-seal-gold' : ''}">
+            ${isLast ? '✦ 12' : letter.id}
+          </div>
+          <div class="relative z-10 text-center pt-10">
+            <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full mb-1 ${
+              isOpened ? 'bg-emerald-900/10 text-emerald-800' : 'bg-black/5 text-[#78666A]'
+            }">
+              ${isOpened ? '✓ Leída' : isLast ? 'Año Nuevo' : `Carta #${letter.id}`}
+            </span>
+            <h3 class="font-serif-editorial text-sm sm:text-base font-bold text-[#2C2224] line-clamp-2 leading-tight">
+              ${escapeHtml(letter.title)}
+            </h3>
+          </div>
+        `;
+
+        card.addEventListener('click', () => openLetter(index));
+        envelopesGrid.appendChild(card);
+      });
+    }
+
+    function openLetter(index) {
+      currentLetterIndex = index;
+      const letter = state.letters[index];
+
+      if (!state.openedIds.includes(letter.id)) {
+        state.openedIds.push(letter.id);
+        renderApp();
+      }
+
+      document.getElementById('modal-badge').textContent = `Carta #${letter.id} de 12`;
+      document.getElementById('modal-title').textContent = letter.title;
+      document.getElementById('modal-subtitle').textContent = letter.subtitle;
+      document.getElementById('modal-body').textContent = letter.body;
+      document.getElementById('modal-signature').textContent = getNicknameForLetter(index);
+
+      const mediaContainer = document.getElementById('modal-media-container');
+      mediaContainer.innerHTML = '';
+
+      if (letter.isFutureCard) {
+        mediaContainer.innerHTML = `
+          <div class="w-full max-w-md rounded-xl border-2 border-dashed border-[#C2965B] bg-[#F8F3ED]/90 p-6 text-center">
+            <div class="text-2xl mb-2">✨🥂✨</div>
+            <p class="font-serif-editorial text-lg font-bold text-[#2C2224]">
+              Espacio reservado para nuestra primera foto del próximo año
+            </p>
+            <p class="text-xs text-[#78666A] mt-1">
+              Porque nuestra historia apenas lleva dos meses y lo mejor empieza ahora.
+            </p>
+          </div>
+        `;
+        launchSparkles(16);
+      } else {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'polaroid-frame w-64 sm:w-72';
+        wrapper.innerHTML = `
+          <img
+            src="${encodeURI(letter.photo)}"
+            alt="Recuerdo ${letter.id}"
+            class="w-full aspect-square object-cover rounded-sm"
+            onerror="this.closest('.polaroid-frame').style.display='none';"
+          />
+        `;
+        mediaContainer.appendChild(wrapper);
+      }
+
+      document.getElementById('btn-prev-letter').disabled = index === 0;
+      document.getElementById('btn-prev-letter').style.opacity = index === 0 ? '0.4' : '1';
+      document.getElementById('btn-next-letter').textContent = index === 11 ? 'Recibir Año Nuevo 🎆' : 'Siguiente carta →';
+
+      letterModal.classList.remove('hidden');
+      letterModal.classList.add('flex');
+    }
+
+    function renderAlbumModal() {
+      const grid = document.getElementById('album-grid');
+      grid.innerHTML = '';
+      let visualIndex = 1;
+
+      PHOTO_PATHS.forEach((photoPath) => {
+        const item = document.createElement('div');
+        item.className = 'bg-white p-2.5 rounded-lg border border-[#DEC7B0] shadow-sm flex flex-col';
+        const badgeNumber = visualIndex++;
+        item.innerHTML = `
+          <div class="relative aspect-square bg-[#F5EBE0] rounded overflow-hidden">
+            <img
+              src="${encodeURI(photoPath)}"
+              alt="Foto ${badgeNumber}"
+              class="w-full h-full object-cover"
+              onerror="this.closest('.bg-white').remove();"
+            />
+            <span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-black/60 text-white">
+              #${badgeNumber}
+            </span>
+          </div>
+        `;
+        grid.appendChild(item);
+      });
+    }
+
+    function togglePlayAudio() {
+      if (!state.songDataUrl) return;
+      if (bgAudio.paused) {
+        bgAudio.play().then(() => {
+          vinylDisc.classList.add('vinyl-spinning');
+          playIcon.textContent = '⏸';
+          playLabel.textContent = 'Pausar';
+        }).catch(() => {});
+      } else {
+        bgAudio.pause();
+        vinylDisc.classList.remove('vinyl-spinning');
+        playIcon.textContent = '▶';
+        playLabel.textContent = 'Reproducir';
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    btnPlayPause.addEventListener('click', togglePlayAudio);
+
+    document.getElementById('btn-close-modal').addEventListener('click', () => {
+      letterModal.classList.add('hidden');
+      letterModal.classList.remove('flex');
+    });
+
+    document.getElementById('btn-prev-letter').addEventListener('click', () => {
+      if (currentLetterIndex > 0) openLetter(currentLetterIndex - 1);
+    });
+
+    document.getElementById('btn-next-letter').addEventListener('click', () => {
+      if (currentLetterIndex < 11) {
+        openLetter(currentLetterIndex + 1);
+      } else {
+        openNewYearFinale();
+      }
+    });
+
+    document.getElementById('btn-album').addEventListener('click', () => {
+      renderAlbumModal();
+      albumModal.classList.remove('hidden');
+      albumModal.classList.add('flex');
+    });
+
+    document.getElementById('btn-close-album').addEventListener('click', () => {
+      albumModal.classList.add('hidden');
+      albumModal.classList.remove('flex');
+    });
+
+    [letterModal, albumModal].forEach((modal) => {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+      });
+    });
+
+    renderApp();
+  </script>
+</body>
+</html>
